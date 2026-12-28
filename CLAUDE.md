@@ -10,6 +10,7 @@
 - `src/app.js` و`src/app.css`: كود الصفحة. يبني `node tools/build.mjs` منهما ومن البيانات `index.html`.
 - `tools/review.mjs`: أداة المراجعة والاعتماد.
 - `worker/worker.js`: كود Cloudflare Worker الذي يستقبل التسجيل والطلبات ويكتبها هنا.
+- `wrangler.jsonc`: يخبر Cloudflare، الذي يبني المستودع مع كل دفع، أن يشغّل `worker/worker.js` خادماً. لا تحذفه ولا تغيّر `name` فيه.
 - `site.config.json`: يحوي `api` (رابط الـ Worker) و`approver` (الاسم الذي يظهر مع كل اعتماد).
 
 ## مراجعة الطلبات
