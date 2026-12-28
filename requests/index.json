@@ -5,8 +5,14 @@
   "at": "2026-12-28T07:45:21.695Z",
   "note": "",
   "baseRev": 1,
-  "status": "pending",
-  "count": 1
+  "status": "approved",
+  "count": 1,
+  "decision": {
+   "at": "2026-12-28T07:47:41.621Z",
+   "by": "عبدالرحمن الزامل",
+   "note": "",
+   "rev": 2
+  }
  },
  {
   "id": 1,
