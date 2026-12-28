@@ -4,7 +4,7 @@
  "at": "2026-12-28T07:40:27.407Z",
  "note": "مقترح",
  "baseRev": 0,
- "status": "pending",
+ "status": "approved",
  "count": 1,
  "summary": [
   {
@@ -1928,5 +1928,13 @@
    "الإدارة الاستراتيجية"
   ],
   "flags": []
+ },
+ "decision": {
+  "at": "2026-12-28T07:41:14.643Z",
+  "by": "عبدالرحمن الزامل",
+  "rev": 1,
+  "note": "",
+  "applied": 1,
+  "conflicts": []
  }
 }
