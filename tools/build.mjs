@@ -18,4 +18,5 @@ const html = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n' + HEAD +
   '<script type="application/json" id="data">' + enc(doc) + '</script>\n' +
   '<script id="js">' + js + '</script>\n</body>\n</html>\n';
 fs.writeFileSync(path.join(ROOT, 'index.html'), html);
+fs.writeFileSync(path.join(ROOT, 'data/version.json'), JSON.stringify({ rev: doc.rev || 0 }) + '\n');
 console.log(`index.html: ${Buffer.byteLength(html)} bytes · النسخة ${doc.rev || 0}`);

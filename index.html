@@ -385,7 +385,7 @@ ins{background:var(--addb);text-decoration:none;border-radius:4px;padding:0 4px}
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>خريطة استراتيجية سقاية</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">\n';
-const RAW=$('#data').textContent,CFG=(()=>{try{return JSON.parse($('#cfg').textContent)}catch(_){return {}}})(),API=String(CFG.api||'').replace(/\/+$/,''),UK='sekaya-map-user';
+const RAW=$('#data').textContent,CFG=(()=>{try{return JSON.parse($('#cfg').textContent)}catch(_){return {}}})(),UK='sekaya-map-user';let API=String(CFG.api||'').replace(/\/+$/,'');
 const doc=JSON.parse(RAW);if(!Array.isArray(doc.flags))doc.flags=[];
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
 const BASE=hash(RAW),DK='sekaya-public-draft',REV=+doc.rev||0;let baseRev=REV,pendN=0,aprS=null,aprC=null;const APR=()=>{if(aprS!==savedRootStr){aprS=savedRootStr;aprC=JSON.parse(savedRootStr)}return aprC};
@@ -737,6 +737,9 @@ async function save(){const ae=document.activeElement;if(ae&&panel.contains(ae)&
  $('#dok').onclick=async()=>{const note=$('#rq-note').value.trim();g.hidden=true;saving=true;status();
   try{const r=await api('/request',{name:me,note,baseRev,summary:sum,proposal:{root:doc.root,depts:doc.depts,flags:doc.flags}});saving=false;resetToApproved();refreshReqs(true);toast(`أُرسل الطلب ${r.id}، ويظهر في الخريطة بعد اعتماده`,'عرض الطلبات',openReqs,10000)}
   catch(e){saving=false;status();toast(e.msg||'تعذّر الإرسال، حاول مرة أخرى')}}}
+async function freshen(){const t='?t='+Date.now();
+ try{const c=await (await fetch('site.config.json'+t,{cache:'no-store'})).json(),a=String(c.api||'').replace(/\/+$/,'');if(a!==API){API=a;meBtn();status();renderPanel(true);if(API&&me)refreshReqs(true)}}catch(_){}
+ try{const v=await (await fetch('data/version.json'+t,{cache:'no-store'})).json();if((+v.rev||0)>REV)toast('توجد نسخة معتمدة أحدث من الخريطة','تحديث الصفحة',()=>{location.replace(location.pathname+'?v='+(+v.rev||0))},0)}catch(_){}}
 let REQS=null,reqF='mine';
 async function refreshReqs(quiet){if(!API)return null;try{const r=await api('/requests');REQS=Array.isArray(r.requests)?r.requests:[];const n=REQS.filter(x=>x.status==='pending'&&x.name===me).length,b=$('#rqb');if(b)b.innerHTML=`الطلبات${n?` <b class="nb">${n}</b>`:''}`;return REQS}catch(e){if(!quiet)toast(e.msg);return null}}
 const RQS={pending:['بانتظار الاعتماد','wa'],approved:['معتمد','ok'],partial:['معتمد جزئياً','ok'],rejected:['مرفوض','bd']};
@@ -965,7 +968,7 @@ const start=d=>{d=d||{};
  render();if(restored)applyTf();else fit();status();
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{render();if(!restored&&!moved)fit()});
  try{const dr=JSON.parse(localStorage.getItem(DK)||'null');if(dr&&dr.root){const same=dr.base===BASE,ok=same||typeof dr.a==='string';if(ok&&(JSON.stringify(dr.root)!==(same?savedRootStr:dr.a)||JSON.stringify(dr.fl||[])!==JSON.stringify(doc.flags)))toast(same?'لديك تعديلات لم تُرسل من جلسة سابقة':'لديك تعديلات لم تُرسل، بُنيت على نسخة أقدم من الخريطة','استعادتها',()=>{hist();if(!same){savedRootStr=dr.a;baseRev=+dr.rev||0}doc.root=dr.root;if(dr.b){doc.base=dr.b;doc.baseAt=dr.t;doc.baseBy=dr.u}if(dr.d)doc.depts=dr.d;if(Array.isArray(dr.fl))doc.flags=dr.fl;afterData();fit();if(!same)toast('استُعيدت المسودة؛ عند إرسالها تُدمج مع ما اعتُمد بعدها')},0)}}catch(e){}
- meBtn();if(API&&me)refreshReqs(true)};
+ meBtn();if(API&&me)refreshReqs(true);freshen()};
 hot&&hot.ready?hot.ready(start):start(hot&&hot.data||{});
 }
 </script>

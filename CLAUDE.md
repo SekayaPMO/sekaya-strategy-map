@@ -4,6 +4,7 @@
 
 ## الملفات
 - `data/strategy.json`: النسخة المعتمدة (الحقل `rev` رقمها). لا تُعدَّل يدوياً.
+- `data/version.json`: رقم النسخة فقط. يكتبه `tools/build.mjs`، وتقرؤه الصفحة لتنبيه من عنده نسخة قديمة.
 - `requests/<n>.json` و`requests/index.json`: طلبات التعديل وحالاتها: `pending` و`approved` و`partial` و`rejected`.
 - `users.json`: أسماء المحررين المسجلين.
 - `src/app.js` و`src/app.css`: كود الصفحة. يبني `node tools/build.mjs` منهما ومن البيانات `index.html`.
